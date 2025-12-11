@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>私のポートフォリオ</title>
+    
+    <style>
+        /*
+        ========================================
+        1. リセット/基本設定
+        ========================================
+        */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: '游ゴシック体', YuGothic, '游ゴシック', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f6;
+        }
+        
+        body.no-scroll {
+            overflow: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #667eea;
+            border-radius: 2px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /*
+        ========================================
+        2. ヘッダー/ナビゲーション
+        ========================================
+        */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        header h1 {
+            font-size: 1.5em;
+            color: #667eea;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            padding: 10px 15px;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #4a5ee5;
+        }
+        
+        #hamburger-icon {
+            display: none;
+        }
+        
+        .section-anchor {
+            scroll-margin-top: 70px;
+        }
+
+        /* モバイルメニュー */
+        @media screen and (max-width: 768px) {
+            #hamburger-icon {
+                display: block;
+                width: 30px;
+                height: 30px;
+                position: relative;
+                cursor: pointer;
+                z-index: 150;
+            }
+
+            .bar {
+                display: block;
+                width: 100%;
+                height: 3px;
+                background-color: #333;
+                position: absolute;
+                left: 0;
+                transition: all 0.3s ease-in-out;
+            }
+
+            .bar:nth-child(1) { top: 0; }
+            .bar:nth-child(2) { top: 12px; }
+            .bar:nth-child(3) { top: 24px; }
+
+            #hamburger-icon.is-active .bar:nth-child(1) {
+                transform: translateY(12px) rotate(45deg);
+            }
+            #hamburger-icon.is-active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            #hamburger-icon.is-active .bar:nth-child(3) {
+                transform: translateY(-12px) rotate(-45deg);
+            }
+
+            #nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                max-width: 300px;
+                height: 100%;
+                background-color: #ffffff;
+                padding-top: 80px;
+                box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+                transition: right 0.4s ease-in-out;
+                z-index: 120;
+            }
+
+            #nav-menu.is-active {
+                right: 0;
+            }
+            
+            #nav-menu ul {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            #nav-menu ul li a {
+                font-size: 1.2em;
+                padding: 15px 0;
+                border-bottom: 1px solid #eee;
+            }
+
+            #mobile-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                z-index: 110;
+                display: none;
+                opacity: 0;
+                transition: opacity 0.4s ease-in-out;
+            }
+            
+            #mobile-overlay.is-active {
+                display: block;
+                opacity: 1;
+            }
+        }
+        
+        /*
+        ========================================
+        3. ヒーローセクション
+        ========================================
+        */
+        #hero {
+            background-color: #667eea;
+            color: #ffffff;
+            text-align: center;
+            padding: 120px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        #hero h2 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        #hero h2::after {
+            background-color: #ffffff;
+        }
+
+        #hero p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        /* タイピングカーソル */
+        .typing-cursor {
+            border-right: 2px solid #fff;
+            animation: blink-cursor 0.75s step-end infinite;
+        }
+
+        @keyframes blink-cursor {
+            from, to { border-color: transparent }
+            50% { border-color: #fff }
+        }
+
+        /*
+        ========================================
+        4. About/Skills/Contact
+        ========================================
+        */
+        #about, #skills, #contact {
+            background-color: #ffffff;
+        }
+        
+        #about ul {
+            max-width: 800px;
+            margin: 20px auto 0;
+            list-style: none;
+            padding: 0;
+        }
+
+        #about li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #e0e0e0;
+            font-size: 1.1em;
+            text-align: center;
+        }
+
+        #about li:last-child {
+            border-bottom: none;
+        }
+
+        /* Skillsセクションのスタイル */
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .skill-list article {
+            background-color: #f7f7f7;
+            padding: 25px;
+            border-radius: 8px;
+            width: 100%; /* スマホデフォルト */
+            max-width: 350px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .skill-list article:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-list h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 5px;
+        }
+        
+        .skill-list ul {
+            list-style: none;
+        }
+        
+        .skill-list li {
+            padding: 5px 0;
+        }
+        
+        /* PC/タブレットで横並びにするメディアクエリ */
+        @media screen and (min-width: 769px) {
+             .skill-list {
+                justify-content: space-between; 
+            }
+            .skill-list article {
+                /* 3枚並べるため、少し小さく調整 */
+                width: calc(33.333% - 20px); 
+                max-width: none; 
+            }
+        }
+
+
+        /* Contactセクションのフォームスタイル */
+        #contact p {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        #contact form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #f7f7f7;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        #contact button {
+            background-color: #667eea;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+
+        #contact button:hover {
+            background-color: #4a5ee5;
+        }
+
+        /*
+        ========================================
+        5. Worksセクション
+        ========================================
+        */
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .work-item {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .work-item figure {
+            display: none; 
+        }
+
+        .work-item:hover {
+            transform: translateY(-5px); 
+        }
+
+        .work-item figcaption {
+            font-weight: bold;
+            font-size: 1.2em;
+            padding: 25px 10px 5px;
+            color: #667eea;
+        }
+
+        .work-item p {
+            padding: 0 15px 15px;
+            font-size: 0.9em;
+            flex-grow: 1; 
+        }
+
+        .work-item a {
+            display: inline-block;
+            background-color: #667eea;
+            color: white;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            margin: 0 auto 20px;
+            transition: background-color 0.3s;
+            cursor: pointer;
+            width: fit-content;
+        }
+
+        .work-item a:hover {
+            background-color: #4a5ee5;
+        }
+
+        /*
+        ========================================
+        9. アニメーション
+        ========================================
+        */
+        .fade-in-target {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+
+        .fade-in-target.is-fadein {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 遅延設定 */
+        .work-grid .work-item:nth-child(2) { transition-delay: 0.1s; }
+        .work-grid .work-item:nth-child(3) { transition-delay: 0.2s; }
+        .work-grid .work-item:nth-child(4) { transition-delay: 0.3s; }
+        .work-grid .work-item:nth-child(5) { transition-delay: 0.4s; }
+        .work-grid .work-item:nth-child(6) { transition-delay: 0.5s; }
+        .skill-list article:nth-child(2) { transition-delay: 0.1s; }
+        .skill-list article:nth-child(3) { transition-delay: 0.2s; }
+        
+        /*
+        ========================================
+        10. モーダル/オーバーレイ スタイル
+        ========================================
+        */
+        #modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        #modal-overlay.is-visible {
+            display: flex;
+            opacity: 1;
+        }
+
+        #modal-content {
+            background: none;
+            padding: 0; 
+            border-radius: 8px;
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            cursor: default;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+            overflow: hidden; 
+        }
+
+        #modal-overlay.is-visible #modal-content {
+            transform: scale(1);
+        }
+
+        #modal-image-container img {
+            display: block;
+            max-width: 100%;
+            max-height: 80vh; 
+            height: auto;
+            width: auto;
+            border-radius: 4px;
+        }
+
+        #modal-image-container p {
+            color: #fff;
+            font-size: 2em;
+            text-align: center;
+            padding: 50px;
+        }
+
+        #modal-caption {
+            color: #fff;
+            position: absolute;
+            top: 15px; 
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5em;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px 15px;
+            border-radius: 4px;
+            pointer-events: none;
+            z-index: 201; 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="modal-overlay">
+        <div id="modal-content">
+            <div id="modal-image-container">
+                </div>
+        </div>
+        <div id="modal-caption"></div>
+    </div>
+    
+    <div id="mobile-overlay"></div>
+
+
+    <header>
+        <div class="container">
+            <h1>私のポートフォリオ</h1>
+            <div id="hamburger-icon">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <nav id="nav-menu">
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#works">Works</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="container">
+                <h2>こんにちは、米屋真弓です</h2>
+                <p id="typewriter-text"></p>
+                <p class="fade-in-target">このサイトで私の作品とスキルを紹介します。</p>
+            </div>
+        </section>
+
+        <section id="about" class="about-section section-anchor">
+            <div class="container">
+                <h2 class="fade-in-target">私について</h2>
+                <ul>
+                    <li class="fade-in-target">秋田県鹿角市出身。秋田市の専門学校を卒業。</li>
+                    <li class="fade-in-target">卒業後、コンピューター会社に就職し、システムエンジニア等の仕事に**13年**携わりました。</li>
+                    <li class="fade-in-target">結婚を機に退職。夫の転勤により山形県天童市、酒田市、秋田県横手市、宮城県仙台市での生活を経て、</li>
+                    <li class="fade-in-target">今年1月に秋田市に移住しました。</li>
+                    <li class="fade-in-target">これまでのシステムエンジニアとしての経験を活かし、新しい分野で挑戦しています。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="skills" class="skills-section section-anchor">
+            <div class="container">
+                <h2 class="fade-in-target">スキル</h2>
+                <div class="skill-list">
+                    <article class="fade-in-target">
+                        <h3>ビジネス/オフィスツール</h3>
+                        <ul>
+                            <li>Word (文書作成)</li>
+                            <li>Excel (データ管理/関数)</li>
+                            <li>PowerPoint (プレゼンテーション資料作成)</li>
+                        </ul>
+                    </article>
+                    
+                    <article class="fade-in-target">
+                        <h3>デザイン/編集ツール</h3>
+                        <ul>
+                            <li>Canva (グラフィックデザイン)</li>
+                            <li>Figma (UI/UXデザイン、プロトタイプ作成)</li>
+                        </ul>
+                    </article>
+                    
+                    <article class="fade-in-target">
+                        <h3>開発/エディタ</h3>
+                        <ul>
+                            <li>VSCode (コード編集・開発環境)</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="works" class="works-section section-anchor">
+            <div class="container">
+                <h2 class="fade-in-target">作品</h2>
+                <div class="work-grid">
+                    
+                    <article class="work-item fade-in-target">
+                        <figcaption>古民家風カフェ</figcaption>
+                        <p>プロジェクト概要を簡潔に説明。</p>
+                        <a href="#" onclick="openWorkDetailModal(event, 'images/古民家風カフェ.png', '古民家風カフェ');">詳細を見る</a>
+                    </article>
+
+                    <article class="work-item fade-in-target">
+                        <figcaption>作品2タイトル</figcaption>
+                        <p>プロジェクト概要を簡潔に説明。</p>
+                        <a href="[作品2のURL]" target="_blank">詳細を見る</a>
+                    </article>
+
+                    <article class="work-item fade-in-target">
+                        <figcaption>作品3タイトル</figcaption>
+                        <p>プロジェクト概要を簡潔に説明。</p>
+                        <a href="[作品3のURL]" target="_blank">詳細を見る</a>
+                    </article>
+
+                    <article class="work-item fade-in-target">
+                        <figcaption>作品4タイトル</figcaption>
+                        <p>プロジェクト概要を簡潔に説明。</p>
+                        <a href="[作品4のURL]" target="_blank">詳細を見る</a>
+                    </article>
+
+                    <article class="work-item fade-in-target">
+                        <figcaption>作品5タイトル</figcaption>
+                        <p>プロジェクト概要を簡潔に説明。</p>
+                        <a href="[作品5のURL]" target="_blank">詳細を見る</a>
+                    </article>
+
+                    <article class="work-item fade-in-target">
+                        <figcaption>作品6タイトル</figcaption>
+                        <p>プロジェクト概要を簡潔に説明。</p>
+                        <a href="[作品6のURL]" target="_blank">詳細を見る</a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section section-anchor">
+            <div class="container">
+                <h2 class="fade-in-target">お問い合わせ</h2>
+                <p class="fade-in-target">ご質問やプロジェクトのご相談など、お気軽にご連絡ください。</p>
+                <form action="[フォームの送信先URL]" method="POST" class="fade-in-target">
+                    <div class="form-group">
+                        <label for="name">お名前:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">メールアドレス:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">メッセージ:</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit">送信</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 私のポートフォリオ. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- メニュー開閉制御関数 ---
+        function toggleMobileMenu() {
+            const body = document.body;
+            const hamburger = document.getElementById('hamburger-icon');
+            const navMenu = document.getElementById('nav-menu');
+            const mobileOverlay = document.getElementById('mobile-overlay');
+
+            const isActive = navMenu.classList.toggle('is-active');
+            hamburger.classList.toggle('is-active');
+            mobileOverlay.classList.toggle('is-active');
+            body.classList.toggle('no-scroll');
+        }
+
+        function closeMobileMenu() {
+            const body = document.body;
+            const hamburger = document.getElementById('hamburger-icon');
+            const navMenu = document.getElementById('nav-menu');
+            const mobileOverlay = document.getElementById('mobile-overlay');
+            
+            navMenu.classList.remove('is-active');
+            hamburger.classList.remove('is-active');
+            mobileOverlay.classList.remove('is-active');
+            body.classList.remove('no-scroll');
+        }
+
+        // --- 作品モーダル開閉関数 ---
+        function openModal(imgSrc, caption) {
+            const overlay = document.getElementById('modal-overlay');
+            const container = document.getElementById('modal-image-container');
+            const capElement = document.getElementById('modal-caption');
+
+            container.innerHTML = '';
+            
+            if (imgSrc && imgSrc !== 'null' && imgSrc !== '#') { 
+                const img = document.createElement('img');
+                img.src = imgSrc; 
+                img.alt = caption;
+                container.appendChild(img);
+            } else {
+                const p = document.createElement('p');
+                p.textContent = caption + " (画像ファイル未設定)";
+                container.appendChild(p);
+            }
+            
+            capElement.textContent = caption;
+            overlay.classList.add('is-visible');
+        }
+
+        // ボタンからモーダルを開く関数
+        function openWorkDetailModal(event, imgSrc, caption) {
+            event.preventDefault(); 
+            openModal(imgSrc, caption);
+        }
+
+        function closeModal() {
+            const overlay = document.getElementById('modal-overlay');
+            overlay.classList.remove('is-visible');
+        }
+
+        // --- タイピングアニメーション関数 ---
+        function typeWriter(elementId, text, duration) {
+            const targetElement = document.getElementById(elementId);
+            if (!targetElement) return;
+
+            const totalChars = text.length;
+            const delay = duration / totalChars; 
+            let i = 0;
+
+            targetElement.classList.add('typing-cursor');
+
+            function type() {
+                if (i < totalChars) {
+                    targetElement.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, delay);
+                } else {
+                    // 全文字表示完了
+                }
+            }
+
+            type();
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 0. タイピングアニメーション実行 ---
+            const heroText = "Web開発とデザインに情熱を注ぐ[職種や専門分野]。";
+            const durationMs = 2000; 
+            typeWriter('typewriter-text', heroText, durationMs);
+
+
+            // --- 1. メニュー操作 ---
+            const navLinks = document.querySelectorAll('#nav-menu ul li a');
+            const header = document.querySelector('header');
+            const hamburger = document.getElementById('hamburger-icon');
+            const mobileOverlay = document.getElementById('mobile-overlay');
+
+            hamburger.addEventListener('click', toggleMobileMenu);
+            mobileOverlay.addEventListener('click', closeMobileMenu);
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    
+                    if (window.innerWidth <= 768) {
+                        closeMobileMenu();
+                    }
+
+                    const targetId = link.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
+                        const headerHeight = header.offsetHeight;
+                        const offsetPosition = elementPosition - headerHeight;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            });
+
+            // --- 2. スクロールアニメーション ---
+            const targets = document.querySelectorAll('.fade-in-target');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px 0px -10% 0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-fadein');
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            targets.forEach(target => {
+                observer.observe(target);
+            });
+
+            // --- 3. モーダル操作 (背景クリック & ESCキー) ---
+            const modalOverlay = document.getElementById('modal-overlay');
+
+            modalOverlay.addEventListener('click', (event) => {
+                if (event.target === modalOverlay) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && modalOverlay.classList.contains('is-visible')) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
